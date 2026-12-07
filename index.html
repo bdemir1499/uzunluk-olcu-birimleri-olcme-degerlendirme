@@ -1,0 +1,2059 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ölçme ve Değerlendirme Atölyesi • S.159–161</title>
+    <style>
+        /* =========================================================
+           1. KOZMİK ALACAKARANLIK & GÜN BATIMI AĞACI RENK SİSTEMİ
+           ========================================================= */
+        :root {
+            --sky-midnight: #0d1838;
+            --sky-indigo: #2b225c;
+            --sky-violet: #59357a;
+            --sky-rose: #9e4a76;
+            --sky-peach: #e38b6b;
+            --sky-amber: #f3b589;
+
+            --glass-navy: rgba(13, 24, 56, 0.88);
+            --gold-border: #f7b267;
+            --gold-glow: #ffd166;
+            --moon-pearl: #fdfbf7;
+            --moon-pearl-glass: rgba(253, 251, 247, 0.96);
+
+            --cosmic-purple: #7c3aed;
+            --cosmic-magenta: #d94e84;
+            --cosmic-deep: #4c1d95;
+
+            --sunset-orange: #ff7b25;
+            --sunset-amber: #f59e0b;
+            --sunset-shadow: #b45309;
+
+            --ink: #182038;
+            --muted: #525b76;
+            --lav-tint: #f4effa;
+            --peach-tint: #fdf1e6;
+            --border-soft: rgba(124, 58, 237, 0.22);
+
+            --emerald: #10b981;
+            --emerald-dark: #047857;
+            --emerald-bg: #ecfdf5;
+            --red: #e11d48;
+            --red-dark: #9f1239;
+            --red-bg: #fff1f2;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        html, body {
+            width: 100vw;
+            height: 100dvh;
+            overflow: hidden;
+            color: var(--ink);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            background:
+                radial-gradient(circle at 12% 14%, rgba(255, 247, 224, 0.16) 0%, transparent 24%),
+                radial-gradient(circle at 86% 18%, rgba(247, 178, 103, 0.22) 0%, transparent 28%),
+                radial-gradient(circle at 50% 56%, rgba(217, 78, 132, 0.22) 0%, transparent 45%),
+                linear-gradient(180deg, #0d1838 0%, #2b225c 24%, #59357a 48%, #9e4a76 70%, #e38b6b 88%, #f3b589 100%);
+        }
+
+        /* ARKA PLAN YILDIZLARI, HİLAL VE KONFETİ */
+        .sky-backdrop, #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        .sky-backdrop { z-index: 0; }
+        #confetti-canvas { z-index: 350; }
+
+        .twinkle-1 { animation: twinkle 3.2s ease-in-out infinite; }
+        .twinkle-2 { animation: twinkle 4.4s ease-in-out 1.1s infinite; }
+        .twinkle-3 { animation: twinkle 2.8s ease-in-out 0.6s infinite; }
+
+        /* =========================================================
+           2. ÜST GECE MAVİSİ CAM BAŞLIK ÇUBUĞU
+           ========================================================= */
+        .top-header {
+            width: calc(100% - 14px);
+            max-width: 1380px;
+            margin: 6px 0 5px;
+            padding: 6px 14px;
+            border-radius: 15px;
+            background: var(--glass-navy);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1.8px solid var(--gold-border);
+            box-shadow: 0 8px 24px rgba(13, 24, 56, 0.45), inset 0 1px 0 rgba(255, 247, 224, 0.16);
+            color: #fff8ee;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px 12px;
+            z-index: 20;
+            flex-shrink: 0;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            min-width: 0;
+        }
+
+        .app-title {
+            font-size: clamp(13px, 1.38vw, 17px);
+            font-weight: 900;
+            color: #fff8ee;
+            letter-spacing: 0.2px;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+            white-space: nowrap;
+        }
+
+        .page-chip {
+            background: linear-gradient(135deg, var(--cosmic-purple), var(--cosmic-magenta));
+            color: #ffffff;
+            border: 1.4px solid var(--gold-border);
+            border-radius: 999px;
+            padding: 2px 10px;
+            font-size: 11.5px;
+            font-weight: 900;
+            white-space: nowrap;
+        }
+
+        .creator-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: #fff7e6;
+            border: 1.8px solid var(--gold-border);
+            border-radius: 999px;
+            padding: 2px 10px 2px 12px;
+            box-shadow: 0 2px 10px rgba(247, 178, 103, 0.3);
+        }
+        .creator-name {
+            font-weight: 900;
+            font-size: clamp(11.5px, 1.18vw, 13.8px);
+            color: #0d1838;
+            white-space: nowrap;
+        }
+        .creator-insta {
+            background: linear-gradient(135deg, #ff7b25 0%, #d94e84 100%);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: clamp(10.5px, 1.05vw, 12px);
+            font-weight: 800;
+            padding: 2px 9px;
+            border-radius: 999px;
+            box-shadow: 0 2px 0 rgba(120, 24, 62, 0.45);
+            white-space: nowrap;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-shrink: 0;
+        }
+
+        .hud-pill {
+            background: #fff7e6;
+            color: #0d1838;
+            border: 1.5px solid var(--gold-border);
+            border-radius: 999px;
+            padding: 3px 10px;
+            font-size: clamp(11.5px, 1.15vw, 13px);
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+        }
+        .hud-pill span { color: #d94e1f; }
+
+        .sound-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            border: 1.5px solid var(--gold-border);
+            background: rgba(255, 247, 230, 0.14);
+            color: #fff8ee;
+            font-size: 15px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.15s, transform 0.1s;
+        }
+        .sound-btn:hover { background: rgba(255, 247, 230, 0.25); }
+        .sound-btn:active { transform: scale(0.94); }
+
+        /* =========================================================
+           3. ANA AY IŞIĞI İNCİ KART KABUĞU & ADIM NAVİGASYONU
+           ========================================================= */
+        #app-shell {
+            width: calc(100% - 14px);
+            max-width: 1380px;
+            flex: 1 1 auto;
+            min-height: 0;
+            margin-bottom: 8px;
+            background: var(--moon-pearl-glass);
+            border: 2px solid rgba(247, 178, 103, 0.72);
+            border-radius: 18px;
+            box-shadow: 0 16px 40px rgba(13, 24, 56, 0.42);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+            z-index: 5;
+        }
+
+        .bg-watermark {
+            position: absolute;
+            top: 55%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-16deg);
+            font-size: clamp(24px, 4.8vw, 56px);
+            font-weight: 900;
+            color: rgba(89, 53, 122, 0.045);
+            letter-spacing: 1.5px;
+            pointer-events: none;
+            white-space: nowrap;
+            z-index: 0;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            background: #1d2248;
+            flex-shrink: 0;
+            z-index: 2;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #7c3aed 0%, #d94e84 42%, #ff7b25 75%, #ffd166 100%);
+            transition: width 0.35s ease;
+        }
+
+        .step-nav-bar {
+            width: 100%;
+            background: linear-gradient(90deg, rgba(244, 239, 250, 0.96) 0%, rgba(253, 241, 230, 0.94) 100%);
+            border-bottom: 1.5px solid var(--border-soft);
+            padding: 6px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 5px;
+            flex-shrink: 0;
+            z-index: 2;
+        }
+
+        .page-sep {
+            font-size: 11px;
+            font-weight: 900;
+            color: #2b225c;
+            background: #fff7e6;
+            border: 1.5px solid var(--gold-border);
+            padding: 2px 8px;
+            border-radius: 7px;
+            margin-left: 4px;
+        }
+
+        .step-pill {
+            min-width: 40px;
+            height: 29px;
+            padding: 0 9px;
+            border-radius: 9px;
+            border: 1.8px solid rgba(124, 58, 237, 0.32);
+            background: #ffffff;
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 900;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            transition: all 0.14s ease;
+        }
+        .step-pill:hover {
+            border-color: var(--cosmic-magenta);
+            background: #fff7e6;
+            transform: translateY(-1px);
+        }
+        .step-pill.solved {
+            background: var(--emerald-bg);
+            border-color: var(--emerald);
+            color: var(--emerald-dark);
+            box-shadow: 0 0 8px rgba(16, 185, 129, 0.28);
+        }
+        .step-pill.solved .pill-check {
+            color: #d97706;
+            font-weight: 900;
+        }
+        .step-pill.active, .step-pill.active.solved {
+            background: linear-gradient(135deg, #7c3aed 0%, #d94e84 100%);
+            border-color: #ffd166;
+            color: #ffffff;
+            box-shadow: 0 2.5px 0 var(--cosmic-deep), 0 0 12px rgba(217, 78, 132, 0.38);
+            transform: scale(1.06);
+        }
+        .step-pill.active .pill-check { color: #ffd166; }
+
+        /* =========================================================
+           4. İKİ SÜTUNLU ÇALIŞMA ALANI & YÜKSEK OKUNURLUK KARTLARI
+           ========================================================= */
+        .stage-body {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+            padding: clamp(8px, 1.2vh, 13px) clamp(10px, 1.5vw, 18px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 9px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .context-banner {
+            width: 100%;
+            max-width: 1280px;
+            background: #ffffff;
+            border: 1.6px solid var(--border-soft);
+            border-left: 6px solid var(--cosmic-magenta);
+            border-radius: 12px;
+            padding: 8px 14px;
+            font-size: clamp(13px, 1.24vw, 15.2px);
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.44;
+            box-shadow: 0 2px 8px rgba(24, 32, 56, 0.06);
+            flex-shrink: 0;
+        }
+        .context-banner b { color: #4c1d95; font-weight: 900; }
+
+        .workspace-grid {
+            width: 100%;
+            max-width: 1280px;
+            flex: 1 1 auto;
+            display: grid;
+            grid-template-columns: 1.14fr 0.94fr;
+            gap: 12px;
+            align-items: start;
+        }
+
+        .panel-card {
+            background: var(--moon-pearl);
+            border: 2px solid var(--border-soft);
+            border-radius: 15px;
+            padding: 11px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            box-shadow: 0 6px 18px rgba(13, 24, 56, 0.08);
+        }
+        .panel-card.visual-panel {
+            background: linear-gradient(180deg, #ffffff 0%, #f8f4fc 65%, #fdf4ea 100%);
+            align-items: center;
+        }
+
+        .panel-head {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .chip-primary {
+            background: linear-gradient(135deg, var(--cosmic-purple), var(--cosmic-magenta));
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 900;
+            padding: 3px 11px;
+            border-radius: 8px;
+            box-shadow: 0 2px 0 var(--cosmic-deep);
+        }
+        .chip-secondary {
+            background: #fff7e6;
+            border: 1.5px solid var(--gold-border);
+            color: #7c2d12;
+            font-size: 11.5px;
+            font-weight: 900;
+            padding: 2px 9px;
+            border-radius: 8px;
+        }
+
+        .model-svg {
+            width: 100%;
+            max-width: 510px;
+            height: auto;
+            display: block;
+            overflow: visible;
+        }
+
+        /* =========================================================
+           5. GERÇEK DİKEY KESİRLER & DEVİRLİ ONDALIK GÖSTERİM
+           ========================================================= */
+        .frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 2px;
+            line-height: 1.05;
+            font-weight: 900;
+            font-size: 0.86em;
+        }
+        .frac .num { border-bottom: 1.8px solid currentColor; padding: 0 3px 1px; }
+        .frac .den { padding: 1px 3px 0; }
+        .rep-digit {
+            display: inline-block;
+            border-top: 2.2px solid currentColor;
+            line-height: 1.05;
+            padding-top: 1px;
+            margin-left: 0.5px;
+        }
+
+        /* =========================================================
+           6. SORU 1: MEYVE FİYAT TABLOSU + MANUEL NOT SÜTUNU
+           ========================================================= */
+        .tbl-wrap {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 2px solid rgba(124, 58, 237, 0.28);
+            background: #ffffff;
+        }
+        .tbl-caption {
+            background: linear-gradient(90deg, var(--peach-tint), var(--lav-tint));
+            color: var(--ink);
+            font-size: clamp(11.5px, 1.08vw, 12.6px);
+            font-weight: 900;
+            padding: 6px 10px;
+            text-align: center;
+            border-bottom: 1.8px solid rgba(124, 58, 237, 0.22);
+        }
+        table.price-tbl {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: clamp(12px, 1.14vw, 13.6px);
+        }
+        table.price-tbl th {
+            background: var(--peach-tint);
+            color: var(--ink);
+            font-weight: 900;
+            padding: 5px 8px;
+            border-bottom: 1.5px solid rgba(217, 78, 132, 0.26);
+            text-align: left;
+        }
+        table.price-tbl td {
+            padding: 4.5px 8px;
+            border-bottom: 1px solid rgba(124, 58, 237, 0.14);
+            font-weight: 700;
+            vertical-align: middle;
+        }
+        table.price-tbl tr:nth-child(even) td { background: rgba(244, 239, 250, 0.45); }
+        table.price-tbl tr:last-child td { border-bottom: none; }
+        .fruit-cell { font-weight: 900; color: var(--ink); white-space: nowrap; }
+        .expr-cell { white-space: nowrap; color: var(--ink); }
+
+        .scratch-inp {
+            width: 74px;
+            padding: 3.5px 6px;
+            border: 1.8px dashed rgba(124, 58, 237, 0.42);
+            border-radius: 7px;
+            background: #fffdf7;
+            color: #4c1d95;
+            font-size: 12.5px;
+            font-weight: 800;
+            text-align: center;
+            outline: none;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        .scratch-inp:focus {
+            border-style: solid;
+            border-color: var(--sunset-orange);
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(255, 123, 37, 0.22);
+        }
+
+        /* =========================================================
+           7. SORU KARTI, ŞIKLAR, GİRİŞLER & GÜN BATIMI BUTONLARI
+           ========================================================= */
+        .q-box {
+            background: #ffffff;
+            border: 2px solid var(--border-soft);
+            border-radius: 13px;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .q-box.is-solved {
+            background: var(--emerald-bg);
+            border-color: var(--emerald);
+        }
+        .q-prompt {
+            font-size: clamp(13.5px, 1.28vw, 15.8px);
+            font-weight: 800;
+            color: var(--ink);
+            line-height: 1.46;
+        }
+
+        .mcq-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+        .mcq-grid.single-col { grid-template-columns: 1fr; }
+
+        .mcq-btn {
+            background: #ffffff;
+            border: 2px solid rgba(124, 58, 237, 0.36);
+            border-radius: 11px;
+            padding: 9px 11px;
+            font-size: clamp(13px, 1.24vw, 14.8px);
+            font-weight: 800;
+            color: var(--ink);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            text-align: left;
+            box-shadow: 0 3px 0 rgba(76, 29, 149, 0.22);
+            transition: transform 0.12s, background 0.14s, border-color 0.14s;
+        }
+        .mcq-btn:hover:not(:disabled) {
+            background: var(--lav-tint);
+            border-color: var(--sunset-orange);
+            transform: translateY(-1px);
+        }
+        .mcq-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+        .mcq-btn:disabled { cursor: default; }
+
+        .mcq-letter {
+            min-width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            background: linear-gradient(135deg, var(--cosmic-purple), var(--cosmic-magenta));
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .mcq-btn.correct {
+            background: var(--emerald);
+            border-color: var(--emerald-dark);
+            color: #ffffff;
+            box-shadow: 0 3px 0 #065f46;
+        }
+        .mcq-btn.correct .mcq-letter { background: rgba(255, 255, 255, 0.25); }
+        .mcq-btn.wrong {
+            background: var(--red);
+            border-color: var(--red-dark);
+            color: #ffffff;
+            box-shadow: 0 3px 0 #881337;
+            animation: shake 0.36s;
+        }
+        .mcq-btn.wrong .mcq-letter { background: rgba(255, 255, 255, 0.25); }
+
+        .input-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+        .ans-input {
+            width: 145px;
+            padding: 8px 10px;
+            border: 2.5px solid var(--cosmic-purple);
+            border-radius: 10px;
+            font-size: clamp(15px, 1.44vw, 18px);
+            font-weight: 900;
+            color: var(--ink);
+            text-align: center;
+            background: #ffffff;
+            outline: none;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        .ans-input:focus {
+            border-color: var(--sunset-orange);
+            box-shadow: 0 0 0 3px rgba(255, 123, 37, 0.24);
+        }
+        .ans-input.ok { border-color: var(--emerald); background: #d1fae5; color: var(--emerald-dark); }
+        .ans-input.err { border-color: var(--red); background: var(--red-bg); animation: shake 0.36s; }
+        .unit-lbl { font-size: clamp(14px, 1.35vw, 16px); font-weight: 900; color: #4c1d95; }
+
+        /* BİRİNCİL GÜN BATIMI BUTONLARI */
+        .btn-sunset {
+            padding: 8px 18px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #ff7b25 0%, #f59e0b 100%);
+            color: #ffffff;
+            font-size: clamp(13px, 1.24vw, 15px);
+            font-weight: 900;
+            cursor: pointer;
+            text-shadow: 0 1px 2px rgba(120, 38, 0, 0.35);
+            box-shadow: 0 3.5px 0 var(--sunset-shadow), 0 6px 16px rgba(255, 123, 37, 0.35);
+            white-space: nowrap;
+            transition: transform 0.12s, filter 0.15s;
+        }
+        .btn-sunset:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+        .btn-sunset:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+        .btn-sunset:disabled {
+            background: var(--emerald);
+            box-shadow: 0 3px 0 var(--emerald-dark);
+            cursor: default;
+        }
+
+        .btn-secondary {
+            padding: 7px 14px;
+            border: 1.8px solid rgba(124, 58, 237, 0.4);
+            border-radius: 10px;
+            background: var(--lav-tint);
+            color: #4c1d95;
+            font-size: 13px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 2.5px 0 rgba(76, 29, 149, 0.2);
+            white-space: nowrap;
+            transition: all 0.13s;
+        }
+        .btn-secondary:hover:not(:disabled) { background: #e9ddfa; border-color: var(--cosmic-magenta); }
+        .btn-secondary:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+        .btn-secondary:disabled { opacity: 0.42; cursor: default; }
+
+        .tool-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 7px;
+            width: 100%;
+        }
+        .tool-btn {
+            padding: 6px 12px;
+            border: 2px solid var(--cosmic-purple);
+            border-radius: 10px;
+            background: #ffffff;
+            color: #4c1d95;
+            font-size: 12.5px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 2.5px 0 rgba(76, 29, 149, 0.22);
+            transition: all 0.13s;
+            white-space: nowrap;
+        }
+        .tool-btn:hover { background: var(--lav-tint); }
+        .tool-btn.active {
+            background: linear-gradient(135deg, var(--cosmic-purple), var(--cosmic-magenta));
+            border-color: var(--gold-glow);
+            color: #ffffff;
+            box-shadow: 0 2.5px 0 var(--cosmic-deep);
+        }
+        .tool-btn:active { transform: translateY(2px); box-shadow: none; }
+
+        /* GERİ BİLDİRİM & AÇILIR/KAPANIR ÇÖZÜM DOĞRULAMASI */
+        .feedback-box {
+            display: none;
+            border-radius: 12px;
+            padding: 9px 13px;
+            font-size: clamp(12.5px, 1.2vw, 14px);
+            font-weight: 800;
+            line-height: 1.48;
+            animation: popIn 0.25s ease;
+        }
+        .feedback-box.show { display: block; }
+        .feedback-box.warn {
+            background: var(--peach-tint);
+            border: 2px solid var(--sunset-amber);
+            border-left: 6px solid var(--sunset-orange);
+            color: #7c2d12;
+        }
+        .feedback-box.err {
+            background: var(--red-bg);
+            border: 2px solid var(--red);
+            border-left: 6px solid var(--red-dark);
+            color: var(--red-dark);
+        }
+
+        .solution-details {
+            background: var(--emerald-bg);
+            border: 2px solid var(--emerald);
+            border-left: 6px solid var(--emerald-dark);
+            border-radius: 12px;
+            padding: 8px 13px;
+            animation: popIn 0.28s ease;
+        }
+        .solution-details summary {
+            cursor: pointer;
+            font-size: 13.5px;
+            font-weight: 900;
+            color: var(--emerald-dark);
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+        .solution-details summary::-webkit-details-marker { display: none; }
+        .solution-details .sol-toggle-hint {
+            font-size: 11px;
+            font-weight: 800;
+            background: #d1fae5;
+            color: #065f46;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+        .solution-body {
+            margin-top: 7px;
+            padding-top: 7px;
+            border-top: 1.5px dashed rgba(16, 185, 129, 0.45);
+            font-size: clamp(12.5px, 1.18vw, 14px);
+            font-weight: 700;
+            color: #064e3b;
+            line-height: 1.52;
+        }
+        .solution-body b { color: #022c22; font-weight: 900; }
+
+        .nav-footer {
+            margin-top: auto;
+            padding-top: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            border-top: 1.5px dashed var(--border-soft);
+        }
+
+        /* =========================================================
+           8. SORU 3 KESİM-PARÇA ÇUBUĞU & SORU 5 ÖDEME ŞERİTLERİ
+           ========================================================= */
+        .sandbox-card {
+            width: 100%;
+            background: #ffffff;
+            border: 2px dashed var(--cosmic-purple);
+            border-radius: 12px;
+            padding: 8px 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+        .sandbox-head {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-size: 12.2px;
+            font-weight: 900;
+            color: #4c1d95;
+        }
+        .slider-wrap {
+            width: 100%;
+            max-width: 340px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 12px;
+            font-weight: 900;
+            color: var(--ink);
+        }
+        .cut-slider {
+            flex: 1;
+            accent-color: #ff7b25;
+            height: 7px;
+            cursor: pointer;
+        }
+
+        .pay-strips {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+        .pay-card {
+            background: #ffffff;
+            border: 1.8px solid var(--border-soft);
+            border-radius: 11px;
+            padding: 7px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .pay-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 4px;
+            font-size: 11.8px;
+            font-weight: 900;
+            color: var(--ink);
+        }
+        .pay-bar {
+            width: 100%;
+            height: 23px;
+            border-radius: 7px;
+            overflow: hidden;
+            display: flex;
+            border: 1.8px solid #182038;
+        }
+        .pay-cash {
+            background: linear-gradient(135deg, #ff7b25, #f59e0b);
+            color: #ffffff;
+            font-size: 10.5px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-right: 1.8px solid #182038;
+            white-space: nowrap;
+            padding: 0 5px;
+        }
+        .pay-inst-grid { flex: 1; display: grid; height: 100%; }
+        .pay-inst-cell {
+            border-right: 1.4px dashed rgba(255, 248, 238, 0.82);
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .pay-inst-cell:last-child { border-right: none; }
+        .pay-unlock {
+            font-size: 11.8px;
+            font-weight: 800;
+            color: var(--emerald-dark);
+            background: var(--emerald-bg);
+            border: 1.5px solid #6ee7b7;
+            border-radius: 7px;
+            padding: 4px 8px;
+            animation: popIn 0.28s ease;
+        }
+
+        /* =========================================================
+           9. KUTLAMA VE ÖZET MODALI
+           ========================================================= */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(13, 24, 56, 0.76);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 300;
+            padding: 16px;
+        }
+        .modal-overlay.open { display: flex; }
+        .modal-card {
+            background: var(--moon-pearl);
+            border: 3px solid var(--gold-border);
+            border-radius: 22px;
+            padding: 22px 20px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(13, 24, 56, 0.6);
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .modal-trophy { font-size: 46px; line-height: 1.1; margin-bottom: 4px; }
+        .modal-stars {
+            font-size: 26px;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+            filter: drop-shadow(0 2px 6px rgba(245, 158, 11, 0.45));
+        }
+        .modal-card h2 { color: #0d1838; font-size: 23px; font-weight: 900; margin-bottom: 6px; }
+        .modal-sub { font-size: 14px; font-weight: 700; color: var(--muted); line-height: 1.45; margin-bottom: 14px; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .stat-box {
+            background: linear-gradient(180deg, #ffffff, var(--lav-tint));
+            border: 1.8px solid var(--border-soft);
+            border-radius: 12px;
+            padding: 9px 6px;
+        }
+        .stat-val { font-size: 20px; font-weight: 900; color: var(--cosmic-purple); }
+        .stat-lbl { font-size: 11px; font-weight: 800; color: var(--muted); }
+        .badge-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 5px;
+            margin-bottom: 16px;
+        }
+        .done-chip { padding: 3px 9px; border-radius: 8px; font-size: 12px; font-weight: 900; }
+        .done-chip.ok { background: #d1fae5; color: var(--emerald-dark); border: 1.5px solid var(--emerald); }
+        .done-chip.no { background: #f1f5f9; color: var(--muted); border: 1.5px solid #cbd5e1; }
+
+        /* ANİMASYONLAR */
+        .svg-move { transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .jar-anim { animation: jarDrop 0.34s cubic-bezier(0.175, 0.885, 0.32, 1.275) both; }
+        .cut-anim { animation: cutPop 0.36s ease both; }
+        .perim-glow { animation: dashRun 1.1s linear infinite; filter: drop-shadow(0 0 6px rgba(255, 123, 37, 0.78)); }
+
+        @keyframes popIn { 0% { transform: scale(0.92); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        @keyframes jarDrop { 0% { opacity: 0; transform: translateY(-9px); } 100% { opacity: 1; transform: translateY(0); } }
+        @keyframes cutPop { 0% { opacity: 0; transform: scaleY(0.2); } 100% { opacity: 1; transform: scaleY(1); } }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+        @keyframes dashRun { to { stroke-dashoffset: -24; } }
+        @keyframes twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.92; } }
+
+        /* =========================================================
+           10. AKILLI TAHTA & MOBİL UYUMLULUK
+           ========================================================= */
+        @media (max-width: 940px) {
+            .workspace-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 680px) {
+            .top-header { justify-content: center; padding: 6px 10px; gap: 5px 8px; }
+            .app-title { font-size: 12.5px; }
+            .mcq-grid { grid-template-columns: 1fr; }
+            .page-sep { display: none; }
+            .step-pill { min-width: 34px; padding: 0 7px; font-size: 11.5px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Kozmik Alacakaranlık Yıldızlar & Hilal Ambiyansı -->
+    <svg class="sky-backdrop" viewBox="0 0 1200 720" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="#fff7e0">
+            <circle class="twinkle-1" cx="76" cy="64" r="2.1"/>
+            <circle class="twinkle-2" cx="184" cy="42" r="1.4"/>
+            <circle class="twinkle-3" cx="318" cy="88" r="2.0"/>
+            <circle class="twinkle-1" cx="468" cy="36" r="1.5"/>
+            <circle class="twinkle-2" cx="624" cy="62" r="1.7"/>
+            <circle class="twinkle-3" cx="760" cy="44" r="2.1"/>
+            <circle class="twinkle-1" cx="905" cy="78" r="1.6"/>
+            <circle class="twinkle-2" cx="1055" cy="48" r="2.3"/>
+            <circle class="twinkle-3" cx="1142" cy="112" r="1.5"/>
+            <circle class="twinkle-1" cx="56" cy="235" r="1.5"/>
+            <circle class="twinkle-2" cx="1158" cy="260" r="1.8"/>
+            <circle class="twinkle-3" cx="980" cy="148" r="1.4"/>
+        </g>
+        <!-- Zarif Hilal Ay ve Yumuşak Hale -->
+        <circle cx="1102" cy="86" r="30" fill="#ffd166" opacity="0.1"/>
+        <path d="M1108,68 A18,18 0 1,0 1122,97 A14,14 0 1,1 1108,68 Z" fill="#fff7e0" opacity="0.45"/>
+        <path d="M108,118 A14,14 0 1,0 122,135 A11,11 0 1,1 108,118 Z" fill="#fff7e0" opacity="0.22"/>
+    </svg>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Üst Gece Mavisi Cam Başlık -->
+    <header class="top-header">
+        <div class="header-left">
+            <span class="app-title">Ölçme ve Değerlendirme Atölyesi • S.159–161</span>
+            <span class="page-chip" id="hud-page">S.159 • Soru 1a</span>
+        </div>
+
+        <div class="creator-badge">
+            <span class="creator-name">Bekir DEMİREL</span>
+            <a class="creator-insta" href="https://instagram.com/matejital_mt25" target="_blank" rel="noopener noreferrer">@matejital_mt25 ✓</a>
+        </div>
+
+        <div class="header-right">
+            <div class="hud-pill">📊 <span id="hud-progress">0/10</span></div>
+            <div class="hud-pill">⭐ Puan: <span id="hud-score">0</span></div>
+            <button class="sound-btn" id="sound-btn" title="Sesi Aç / Kapat" aria-label="Sesi Aç veya Kapat">🔊</button>
+        </div>
+    </header>
+
+    <!-- Ana Uygulama Kartı -->
+    <main id="app-shell">
+        <div class="bg-watermark">@matejital_mt25 • Bekir DEMİREL</div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <nav class="step-nav-bar" id="step-nav-bar" aria-label="Soru Adımları"></nav>
+        <section class="stage-body" id="stage-body"></section>
+    </main>
+
+    <!-- Tamamlama ve Kutlama Modalı -->
+    <div class="modal-overlay" id="summary-modal" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <div class="modal-trophy">🏆</div>
+            <div class="modal-stars" id="modal-stars">★★★★★</div>
+            <h2 id="modal-title">Tebrikler! Atölye Tamamlandı!</h2>
+            <p class="modal-sub" id="modal-sub"></p>
+            <div class="stats-grid">
+                <div class="stat-box"><div class="stat-val" id="stat-done">0/10</div><div class="stat-lbl">Çözülen Adım</div></div>
+                <div class="stat-box"><div class="stat-val" id="stat-score">0</div><div class="stat-lbl">Toplam Puan</div></div>
+                <div class="stat-box"><div class="stat-val" id="stat-pct">%0</div><div class="stat-lbl">Başarı Oranı</div></div>
+            </div>
+            <div class="badge-wrap" id="modal-badges"></div>
+            <div class="tool-row">
+                <button class="btn-secondary" onclick="closeSummaryModal()">Sorulara Dön</button>
+                <button class="btn-sunset" onclick="restartGame()">🔄 Yeniden Oyna</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           1. WEB AUDIO API SENTEZLENMİŞ SES MOTORU (%100 ÇEVRİMDIŞI)
+           ========================================================= */
+        let audioCtx = null;
+        let soundOn = true;
+
+        function initAudio() {
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+            } catch (_) {}
+        }
+
+        document.getElementById('sound-btn').addEventListener('click', () => {
+            soundOn = !soundOn;
+            document.getElementById('sound-btn').textContent = soundOn ? '🔊' : '🔇';
+            if (soundOn) playSound('click');
+        });
+
+        function playSound(type) {
+            if (!soundOn) return;
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+
+                if (type === 'click') {
+                    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+                    o.type = 'sine';
+                    o.frequency.setValueAtTime(520, now);
+                    o.frequency.exponentialRampToValueAtTime(760, now + 0.04);
+                    g.gain.setValueAtTime(0.08, now);
+                    g.gain.exponentialRampToValueAtTime(0.005, now + 0.05);
+                    o.connect(g); g.connect(audioCtx.destination);
+                    o.start(now); o.stop(now + 0.055);
+                    return;
+                }
+
+                if (type === 'correct') {
+                    // Neşeli yükselen arpej
+                    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+                        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+                        o.type = 'triangle';
+                        o.frequency.setValueAtTime(f, now + i * 0.055);
+                        g.gain.setValueAtTime(0.16, now + i * 0.055);
+                        g.gain.exponentialRampToValueAtTime(0.006, now + i * 0.055 + 0.26);
+                        o.connect(g); g.connect(audioCtx.destination);
+                        o.start(now + i * 0.055); o.stop(now + i * 0.055 + 0.28);
+                    });
+                    return;
+                }
+
+                if (type === 'wrong') {
+                    // Yumuşak pes çift uyarı tonu
+                    [0, 0.13].forEach((off, idx) => {
+                        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+                        o.type = 'triangle';
+                        o.frequency.setValueAtTime(idx === 0 ? 220 : 172, now + off);
+                        g.gain.setValueAtTime(0.14, now + off);
+                        g.gain.exponentialRampToValueAtTime(0.006, now + off + 0.11);
+                        o.connect(g); g.connect(audioCtx.destination);
+                        o.start(now + off); o.stop(now + off + 0.12);
+                    });
+                    return;
+                }
+
+                if (type === 'fanfare') {
+                    // 10/10 kutlama fanfarı
+                    [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98].forEach((f, i) => {
+                        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+                        o.type = 'triangle';
+                        o.frequency.setValueAtTime(f, now + i * 0.08);
+                        g.gain.setValueAtTime(0.19, now + i * 0.08);
+                        g.gain.exponentialRampToValueAtTime(0.006, now + i * 0.08 + 0.36);
+                        o.connect(g); g.connect(audioCtx.destination);
+                        o.start(now + i * 0.08); o.stop(now + i * 0.08 + 0.38);
+                    });
+                }
+            } catch (_) {}
+        }
+
+        /* =========================================================
+           2. TÜRKÇE ONDALIK, BOŞLUK, NOKTA VE KESİR ÇÖZÜMLEYİCİ
+           ========================================================= */
+        function parseTurkishNumeric(raw) {
+            let s = String(raw || '').trim().toLowerCase();
+            s = s.replace(/(santimetrekare|santimetre\s*kare|santimetre|desimetre|kavanoz|adet|cm²|cm2|dm²|dm2|cm|dm|tl|₺|m)\s*$/gi, '').trim();
+            s = s.replace(/\s+/g, '');
+            if (!s) return NaN;
+
+            // Kesir desteği (ör: 21/25, 84/100, 108/25, 432/100)
+            if (/^\d+\/\d+$/.test(s)) {
+                const [num, den] = s.split('/').map(Number);
+                return den === 0 ? NaN : num / den;
+            }
+            // Virgül içeren ondalık sayı (ör: 0,84 veya 4.320,5)
+            if (s.includes(',')) {
+                const norm = s.replace(/\./g, '').replace(',', '.');
+                return /^\d+(\.\d+)?$/.test(norm) ? Number(norm) : NaN;
+            }
+            // Birden fazla nokta varsa binlik ayırıcıdır
+            if ((s.match(/\./g) || []).length > 1) {
+                const norm = s.replace(/\./g, '');
+                return /^\d+$/.test(norm) ? Number(norm) : NaN;
+            }
+            return /^\d+(\.\d+)?$/.test(s) ? Number(s) : NaN;
+        }
+
+        function matchesTarget(raw, target) {
+            const val = parseTurkishNumeric(raw);
+            return !isNaN(val) && Math.abs(val - target) <= 1e-6;
+        }
+
+        /* =========================================================
+           3. MÜFREDAT VERİTABANI — SAYFA 159–161 (10 ADIM, SIFIR İPUCU)
+           ========================================================= */
+        const vFrac = (n, d) => `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+        const rep = d => `<span class="rep-digit">${d}</span>`;
+
+        const FRUIT_DATA = [
+            { name: 'Elma', dot: '#e11d48', expr: `4 × 10 + 5 × 1 + 6 × ${vFrac(1, 10)} + 4 × ${vFrac(1, 100)}` },
+            { name: 'Portakal', dot: '#ff7b25', expr: `3 × 10 + 9 × 1 + 2 × ${vFrac(1, 10)} + 5 × ${vFrac(1, 100)}` },
+            { name: 'Mandalina', dot: '#f59e0b', expr: `4 × 10 + 2 × 1 + 9 × ${vFrac(1, 10)}` },
+            { name: 'Muz', dot: '#eab308', expr: `9 × 10 + 9 × 1 + 9 × ${vFrac(1, 10)} + 5 × ${vFrac(1, 100)}` },
+            { name: 'Armut', dot: '#65a30d', expr: `5 × 10 + 2 × 1 + 5 × ${vFrac(1, 10)}` }
+        ];
+
+        const STEPS = [
+            {
+                id: '1a', label: '1a', page: 'S.159', qNum: 1, type: 'mcq',
+                context: "<b>Soru 1:</b> Yasin'in bir manavdan satın aldığı meyvelerin kilogram fiyatları aşağıdaki tabloda basamak değerlerinin toplamı biçiminde verilmiştir.",
+                qText: "a) Yasin, bu meyvelerin her birinden bir kilogram satın aldığına göre kasiyere ödeyeceği tutar kaç TL'dir?",
+                choices: [
+                    { k: 'A', label: '249,54' },
+                    { k: 'B', label: '259,54' },
+                    { k: 'C', label: '269,54' },
+                    { k: 'D', label: '280,24' }
+                ],
+                ans: 'D',
+                solution: 'Elma = <b>45,64 TL</b>, Portakal = <b>39,25 TL</b>, Mandalina = <b>42,90 TL</b>, Muz = <b>99,95 TL</b>, Armut = <b>52,50 TL</b>.<br>Toplam tutar = 45,64 + 39,25 + 42,90 + 99,95 + 52,50 = <b>280,24 TL</b>.'
+            },
+            {
+                id: '1b', label: '1b', page: 'S.159', qNum: 1, type: 'mcq',
+                context: "<b>Soru 1:</b> Yasin'in bir manavdan satın aldığı meyvelerin kilogram fiyatları aşağıdaki tabloda basamak değerlerinin toplamı biçiminde verilmiştir.",
+                qText: "b) Bu manavdan 2 kg portakal, 3 kg armut alan Demet'in kasiyere ödeyeceği tutar kaç TL'dir?",
+                choices: [
+                    { k: 'A', label: '216' },
+                    { k: 'B', label: '226' },
+                    { k: 'C', label: '236' },
+                    { k: 'D', label: '246' }
+                ],
+                ans: 'C',
+                solution: '2 kg Portakal = 2 × 39,25 = <b>78,50 TL</b>.<br>3 kg Armut = 3 × 52,50 = <b>157,50 TL</b>.<br>Toplam = 78,50 + 157,50 = <b>236 TL</b>.'
+            },
+            {
+                id: '1c', label: '1c', page: 'S.159', qNum: 1, type: 'mcq', singleCol: true,
+                context: "<b>Soru 1:</b> Yasin'in bir manavdan satın aldığı meyvelerin kilogram fiyatları aşağıdaki tabloda basamak değerlerinin toplamı biçiminde verilmiştir.",
+                qText: "c) Bu manavdan alışveriş yapacak olan Zehra, 150 TL'si ile aşağıdaki meyvelerin hangilerinden birer kilogram alabilir?",
+                choices: [
+                    { k: 'A', label: 'Elma, Portakal ve Muz' },
+                    { k: 'B', label: 'Muz ve Armut' },
+                    { k: 'C', label: 'Elma, Portakal ve Mandalina' },
+                    { k: 'D', label: 'Armut, Muz ve Mandalina' }
+                ],
+                ans: 'C',
+                solution: 'A) 45,64 + 39,25 + 99,95 = 184,84 TL (150 TL\'yi aşar)<br>B) 99,95 + 52,50 = 152,45 TL (150 TL\'yi aşar)<br>C) 45,64 + 39,25 + 42,90 = <b>127,79 TL ≤ 150 TL</b> (Alabilir!)<br>D) 52,50 + 99,95 + 42,90 = 195,35 TL (150 TL\'yi aşar)'
+            },
+            {
+                id: '2a', label: '2a', page: 'S.160', qNum: 2, type: 'input', unit: 'cm',
+                context: "<b>Soru 2:</b> Aşağıda iki eş raf ve bu raflara aralarında boşluk kalmayacak şekilde dizilmiş özdeş kavanozlar verilmiştir. Kavanozlar raflara dizildikten sonra 1. rafta 36,9 dm, 2. rafta 24,6 dm boşluk kalmıştır.",
+                qText: "a) Eş raflardan birinin uzunluğunun kaç santimetre olduğunu bulunuz.",
+                ans: 492, displayAns: '492',
+                specialCheck: raw => matchesTarget(raw, 49.2)
+                    ? "Bulduğun 49,2 değeri desimetre (dm) cinsinden! Soruda santimetre (cm) istendiği için birimi dönüştürmeyi unutma."
+                    : null,
+                solution: '2. rafta fazladan 6 − 3 = 3 kavanoz vardır ve boşluk farkı 36,9 − 24,6 = <b>12,3 dm</b>\'dir.<br>1 kavanozun genişliği = 12,3 ÷ 3 = <b>4,1 dm</b>.<br>Raf uzunluğu = 3 × 4,1 + 36,9 = <b>49,2 dm = 492 cm</b>.'
+            },
+            {
+                id: '2b', label: '2b', page: 'S.160', qNum: 2, type: 'input', unit: 'kavanoz',
+                context: "<b>Soru 2:</b> Aşağıda iki eş raf ve bu raflara aralarında boşluk kalmayacak şekilde dizilmiş özdeş kavanozlar verilmiştir. Kavanozlar raflara dizildikten sonra 1. rafta 36,9 dm, 2. rafta 24,6 dm boşluk kalmıştır.",
+                qText: "b) Her bir rafa dizilebilecek toplam kavanoz sayısı <u>en fazla</u> kaçtır?",
+                ans: 12, displayAns: '12',
+                solution: 'Bir rafın uzunluğu 49,2 dm, bir kavanozun genişliği 4,1 dm olduğundan:<br>49,2 ÷ 4,1 = <b>12 kavanoz</b> (1. raf 12 kavanozla tamamen dolduruldu).'
+            },
+            {
+                id: '2c', label: '2c', page: 'S.160', qNum: 2, type: 'input', unit: 'adet',
+                context: "<b>Soru 2:</b> Aşağıda iki eş raf ve bu raflara aralarında boşluk kalmayacak şekilde dizilmiş özdeş kavanozlar verilmiştir. Kavanozlar raflara dizildikten sonra 1. rafta 36,9 dm, 2. rafta 24,6 dm boşluk kalmıştır.",
+                qText: "c) Raflar boşken bu raflara genişliği 2,05 dm olan kavanozlardan <u>en fazla</u> kaç adet dizilebileceğini bulunuz.",
+                ans: 48, displayAns: '48',
+                specialCheck: raw => matchesTarget(raw, 24)
+                    ? "24 sayısı sadece tek bir rafa sığan kavanoz adedi! Soruda iki eş raftan oluşan 'bu raflara' toplam kaç adet dizilebileceği soruluyor."
+                    : null,
+                solution: 'Tek rafa sığan kavanoz: 49,2 ÷ 2,05 = <b>24 adet</b>.<br>İki eş rafa toplam: 24 × 2 = <b>48 adet</b> dizilebilir.'
+            },
+            {
+                id: '3', label: '3', page: 'S.160', qNum: 3, type: 'mcq',
+                context: "<b>Soru 3:</b> Şahin Usta, üç tahta parçasını bir kesme makinesi ile eşit uzunlukta parçalara ayıracaktır. Her bir tahta parçasının uzunluğu ve toplam kesim süresi aşağıda verilmiştir. Şahin Usta'nın yaptığı her bir kesme işlemi 4 saniye sürmektedir.",
+                qText: "Buna göre kesme işlemi sonrasında oluşan eşit uzunluktaki parçalardan birinin uzunluğunun metre cinsinden ondalık gösterimi aşağıdakilerden hangisi <u>olamaz</u>?",
+                choices: [
+                    { k: 'A', label: '0,75' },
+                    { k: 'B', label: '1,5' },
+                    { k: 'C', label: `3,${rep(3)}` },
+                    { k: 'D', label: `4,${rep(2)}` }
+                ],
+                ans: 'D',
+                solution: '• 6 m tahta: 12 ÷ 4 = 3 kesim → 4 parça → 6 ÷ 4 = <b>1,5 m</b><br>• 10 m tahta: 8 ÷ 4 = 2 kesim → 3 parça → 10 ÷ 3 = <b>3,' + rep(3) + ' m</b><br>• 15 m tahta: 76 ÷ 4 = 19 kesim → 20 parça → 15 ÷ 20 = <b>0,75 m</b><br>Dolayısıyla <b>4,' + rep(2) + '</b> elde edilemez.'
+            },
+            {
+                id: '4a', label: '4a', page: 'S.161', qNum: 4, type: 'input', unit: 'dm',
+                context: `<b>Soru 4:</b> Aşağıda kısa kenar uzunluğu ${vFrac(3, 5)} cm olan dikdörtgen şeklindeki 4 adet eş kartonun kenarları çakıştırılarak bir şekil oluşturulmuştur.`,
+                qText: "a) Oluşturulan şeklin çevresinin kaç desimetre olduğunu bulunuz.",
+                ans: 0.84, displayAns: '0,84',
+                specialCheck: raw => matchesTarget(raw, 8.4)
+                    ? "Bulduğun 8,4 değeri santimetre (cm) cinsinden! Soruda desimetre (dm) istendiği için 10'a bölerek dm'ye çevirmelisin."
+                    : null,
+                solution: `Kısa kenar = ${vFrac(3, 5)} = <b>0,6 cm</b>.<br>Sağdaki dikey kartonun uzun kenarı soldaki 3 kısa kenara eşit olduğundan uzun kenar = 3 × 0,6 = <b>1,8 cm</b>.<br>Büyük dikdörtgenin kenarları: 1,8 cm ve 1,8 + 0,6 = 2,4 cm.<br>Çevre = 2 × (1,8 + 2,4) = <b>8,4 cm = 0,84 dm</b> (veya ${vFrac(21, 25)} dm).`
+            },
+            {
+                id: '4b', label: '4b', page: 'S.161', qNum: 4, type: 'input', unit: 'cm²',
+                context: `<b>Soru 4:</b> Aşağıda kısa kenar uzunluğu ${vFrac(3, 5)} cm olan dikdörtgen şeklindeki 4 adet eş kartonun kenarları çakıştırılarak bir şekil oluşturulmuştur.`,
+                qText: "b) Oluşturulan şeklin alanının kaç santimetrekare olduğunu bulunuz.",
+                ans: 4.32, displayAns: '4,32',
+                solution: `Büyük dikdörtgenin kenarları 1,8 cm ve 2,4 cm'dir.<br>Alan = 1,8 × 2,4 = <b>4,32 cm²</b> (veya 4 × 0,6 × 1,8 = <b>4,32 cm²</b> = ${vFrac(108, 25)} cm²).`
+            },
+            {
+                id: '5', label: '5', page: 'S.161', qNum: 5, type: 'input', unit: 'TL',
+                context: "<b>Soru 5:</b> Müzik aletleri satan bir mağazadaki gitar ve kemanın etiket fiyatları aşağıda verilmiştir. Tüm ürünlerini etiket fiyatı üzerinden %20 indirimli satan bu mağazadan Selçuk gitar, Selin ise hem gitar hem de keman almıştır. Selçuk borcunun %25'ini, Selin ise %30'unu peşin olarak ödemiştir. Kalan tutarları Selçuk 5 eşit taksitle, Selin ise 9 eşit taksitle ödemek istiyor.",
+                qText: "Buna göre Selçuk'un ödeyeceği aylık taksit tutarı, Selin'in ödeyeceği aylık taksit tutarından ne kadar fazladır?",
+                ans: 110, displayAns: '110',
+                solution: '• %20 indirimli Gitar = 6750 × %80 = <b>5400 TL</b>; Keman = 4500 × %80 = <b>3600 TL</b>.<br>• <b>Selçuk:</b> 5400 TL\'nin %25\'i (1350 TL) peşin → Kalan 4050 TL → 4050 ÷ 5 = <b>810 TL/ay</b>.<br>• <b>Selin:</b> 5400 + 3600 = 9000 TL\'nin %30\'u (2700 TL) peşin → Kalan 6300 TL → 6300 ÷ 9 = <b>700 TL/ay</b>.<br>• Aylık taksit farkı = 810 − 700 = <b>110 TL</b>.'
+            }
+        ];
+
+        /* =========================================================
+           4. OYUN DURUMU
+           ========================================================= */
+        const state = {
+            idx: 0,
+            score: 0,
+            solved: Array(STEPS.length).fill(false),
+            wrongAttempts: 0,
+            q1Notes: ['', '', '', '', ''],
+            q2Guides: false,
+            q3SliderCuts: 1,
+            q4Exploded: false,
+            q4Perimeter: false,
+            feedback: null
+        };
+
+        const escapeAttr = s => String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+        /* =========================================================
+           5. ÖZGÜN, SIFIR İPUCU SIZINTILI INLINE SVG MODELLERİ
+           ========================================================= */
+        function renderFruitIcon(kind, x, y, sc = 1) {
+            if (kind === 'apple') {
+                return `<g transform="translate(${x},${y}) scale(${sc})">
+                    <path d="M0,-8 C-9,-10 -14,-1 -11,8 C-9,13 -3,14 0,11 C3,14 9,13 11,8 C14,-1 9,-10 0,-8 Z" fill="#e11d48" stroke="#881337" stroke-width="1.4"/>
+                    <path d="M0,-8 Q2,-15 6,-15" fill="none" stroke="#6c3d1e" stroke-width="2" stroke-linecap="round"/>
+                    <ellipse cx="-4" cy="-12" rx="4.5" ry="2.2" transform="rotate(-25 -4 -12)" fill="#10b981"/>
+                    <ellipse cx="-4" cy="-2" rx="2.2" ry="4" fill="#fecdd3" opacity="0.55"/>
+                </g>`;
+            }
+            if (kind === 'orange') {
+                return `<g transform="translate(${x},${y}) scale(${sc})">
+                    <circle cx="0" cy="2" r="11" fill="#ff7b25" stroke="#9a3412" stroke-width="1.4"/>
+                    <ellipse cx="4" cy="-10" rx="4.5" ry="2.2" transform="rotate(-20 4 -10)" fill="#10b981"/>
+                    <circle cx="-4" cy="-2" r="2.2" fill="#fff7e0" opacity="0.68"/>
+                    <circle cx="4" cy="5" r="1" fill="#9a3412" opacity="0.55"/>
+                    <circle cx="-2" cy="7" r="1" fill="#9a3412" opacity="0.55"/>
+                </g>`;
+            }
+            if (kind === 'tangerine') {
+                return `<g transform="translate(${x},${y}) scale(${sc})">
+                    <ellipse cx="0" cy="3" rx="11.5" ry="9.5" fill="#f59e0b" stroke="#b45309" stroke-width="1.4"/>
+                    <circle cx="0" cy="-6" r="2.2" fill="#10b981"/>
+                    <ellipse cx="-4" cy="-1" rx="2.4" ry="1.6" fill="#fff7e0" opacity="0.65"/>
+                </g>`;
+            }
+            if (kind === 'banana') {
+                return `<g transform="translate(${x},${y}) scale(${sc})">
+                    <path d="M-12,-4 Q-4,14 13,4 Q4,6 -7,-8 Z" fill="#ffd166" stroke="#a16207" stroke-width="1.4" stroke-linejoin="round"/>
+                    <path d="M-10,-8 Q-1,8 14,-2 Q5,1 -5,-11 Z" fill="#fde047" stroke="#a16207" stroke-width="1.3" stroke-linejoin="round"/>
+                    <circle cx="-11" cy="-6" r="1.8" fill="#6c3d1e"/>
+                </g>`;
+            }
+            return `<g transform="translate(${x},${y}) scale(${sc})">
+                <path d="M0,-10 C-4,-10 -5,-4 -7,0 C-11,6 -9,13 0,13 C9,13 11,6 7,0 C5,-4 4,-10 0,-10 Z" fill="#84cc16" stroke="#3f6212" stroke-width="1.4"/>
+                <line x1="0" y1="-10" x2="2" y2="-15" stroke="#6c3d1e" stroke-width="2" stroke-linecap="round"/>
+                <ellipse cx="-3" cy="4" rx="2" ry="3.5" fill="#ecfccb" opacity="0.6"/>
+            </g>`;
+        }
+
+        function buildQ1Visual(stepId) {
+            const rows = FRUIT_DATA.map((f, i) => `
+                <tr>
+                    <td class="fruit-cell"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${f.dot};margin-right:5px;"></span>${f.name}</td>
+                    <td class="expr-cell">${f.expr}</td>
+                    <td style="text-align:center;">
+                        <input class="scratch-inp" type="text" inputmode="decimal" placeholder="..."
+                            value="${escapeAttr(state.q1Notes[i])}"
+                            oninput="state.q1Notes[${i}]=this.value"
+                            aria-label="${f.name} için karalama notu">
+                    </td>
+                </tr>
+            `).join('');
+
+            let svgHtml = '';
+            if (stepId === '1a') {
+                svgHtml = `<svg class="model-svg" viewBox="0 0 390 100" style="max-width:415px;">
+                    <rect x="4" y="4" width="382" height="92" rx="13" fill="#fdf1e6" stroke="#d94e84" stroke-opacity="0.45" stroke-width="1.8"/>
+                    <text x="195" y="20" text-anchor="middle" font-size="11.5" font-weight="900" fill="#182038">Yasin'in Sepeti • Her Meyveden 1 kg</text>
+                    ${renderFruitIcon('apple', 78, 44, 0.92)}
+                    ${renderFruitIcon('orange', 136, 44, 0.92)}
+                    ${renderFruitIcon('tangerine', 195, 44, 0.92)}
+                    ${renderFruitIcon('banana', 254, 46, 0.92)}
+                    ${renderFruitIcon('pear', 312, 44, 0.92)}
+                    <path d="M46,54 L344,54 L324,87 L66,87 Z" fill="#f59e0b" stroke="#7c2d12" stroke-width="2" stroke-linejoin="round"/>
+                    <line x1="56" y1="65" x2="334" y2="65" stroke="#b45309" stroke-width="1.5"/>
+                    <line x1="61" y1="76" x2="329" y2="76" stroke="#b45309" stroke-width="1.5"/>
+                    ${[98, 146, 195, 244, 292].map(x => `<line x1="${x}" y1="54" x2="${x}" y2="87" stroke="#b45309" stroke-width="1.4"/>`).join('')}
+                    ${[78, 136, 195, 254, 312].map(x => `
+                        <rect x="${x - 16}" y="64" width="32" height="14" rx="7" fill="#fdfbf7" stroke="#7c2d12" stroke-width="1.2"/>
+                        <text x="${x}" y="74.5" text-anchor="middle" font-size="9.5" font-weight="900" fill="#4c1d95">1 kg</text>
+                    `).join('')}
+                </svg>`;
+            } else if (stepId === '1b') {
+                svgHtml = `<svg class="model-svg" viewBox="0 0 390 100" style="max-width:415px;">
+                    <rect x="4" y="4" width="382" height="92" rx="13" fill="#f4effa" stroke="#7c3aed" stroke-opacity="0.38" stroke-width="1.8"/>
+                    <rect x="142" y="81" width="106" height="10" rx="5" fill="#182038"/>
+                    <rect x="189" y="52" width="12" height="30" fill="#4c1d95"/>
+                    <line x1="78" y1="54" x2="312" y2="54" stroke="#182038" stroke-width="3.8" stroke-linecap="round"/>
+                    <circle cx="195" cy="54" r="6" fill="#ff7b25" stroke="#182038" stroke-width="2"/>
+                    <path d="M58,54 Q108,73 158,54 Z" fill="#fdf1e6" stroke="#7c3aed" stroke-width="1.8"/>
+                    ${renderFruitIcon('orange', 94, 40, 0.88)}
+                    ${renderFruitIcon('orange', 122, 40, 0.88)}
+                    <rect x="60" y="10" width="96" height="18" rx="8" fill="#ff7b25"/>
+                    <text x="108" y="22.5" text-anchor="middle" font-size="10.5" font-weight="900" fill="#ffffff">2 kg Portakal</text>
+                    <path d="M232,54 Q282,73 332,54 Z" fill="#fdf1e6" stroke="#7c3aed" stroke-width="1.8"/>
+                    ${renderFruitIcon('pear', 258, 39, 0.84)}
+                    ${renderFruitIcon('pear', 282, 39, 0.84)}
+                    ${renderFruitIcon('pear', 306, 39, 0.84)}
+                    <rect x="234" y="10" width="96" height="18" rx="8" fill="#7c3aed"/>
+                    <text x="282" y="22.5" text-anchor="middle" font-size="10.5" font-weight="900" fill="#ffffff">3 kg Armut</text>
+                </svg>`;
+            } else {
+                svgHtml = `<svg class="model-svg" viewBox="0 0 390 96" style="max-width:415px;">
+                    <rect x="4" y="4" width="382" height="88" rx="13" fill="#fdf1e6" stroke="#d94e84" stroke-opacity="0.45" stroke-width="1.8"/>
+                    <rect x="42" y="13" width="66" height="26" rx="4" fill="#10b981" stroke="#047857" stroke-width="1.6" transform="rotate(-6 75 26)"/>
+                    <text x="75" y="30" text-anchor="middle" font-size="11" font-weight="900" fill="#ffffff" transform="rotate(-6 75 26)">150 TL</text>
+                    <rect x="28" y="31" width="84" height="46" rx="10" fill="#2b225c" stroke="#0d1838" stroke-width="2.2"/>
+                    <rect x="84" y="46" width="32" height="16" rx="5" fill="#ff7b25" stroke="#0d1838" stroke-width="1.6"/>
+                    <circle cx="96" cy="54" r="3" fill="#fff7e0"/>
+                    <g transform="translate(298, 17)">
+                        <path d="M12,18 C12,2 44,2 44,18" fill="none" stroke="#d94e84" stroke-width="3.5" stroke-linecap="round"/>
+                        <rect x="4" y="18" width="48" height="48" rx="7" fill="#7c3aed" stroke="#2b225c" stroke-width="2"/>
+                        <text x="28" y="47" text-anchor="middle" font-size="11.5" font-weight="900" fill="#ffffff">1'er kg</text>
+                    </g>
+                    <text x="202" y="40" text-anchor="middle" font-size="13" font-weight="900" fill="#182038">Zehra'nın Cüzdanı</text>
+                    <rect x="152" y="49" width="100" height="24" rx="8" fill="#d94e84"/>
+                    <text x="202" y="65.5" text-anchor="middle" font-size="13.5" font-weight="900" fill="#ffffff">150 TL</text>
+                </svg>`;
+            }
+
+            return `
+                <div class="panel-head">
+                    <span class="chip-primary">📋 Manav Fiyat Tablosu</span>
+                    <span class="chip-secondary">✏️ Notum (TL) manuel karalama alanıdır</span>
+                </div>
+                <div class="tbl-wrap">
+                    <div class="tbl-caption">Tablo: Yasin'in Manavdan Satın Aldığı Meyveler ve Bu Meyvelerin TL Cinsinden Kilogram Fiyatları</div>
+                    <table class="price-tbl">
+                        <thead>
+                            <tr>
+                                <th>Meyve</th>
+                                <th>Meyvelerin Kilogram Fiyatları (TL)</th>
+                                <th style="text-align:center;">Notum (TL)</th>
+                            </tr>
+                        </thead>
+                        <tbody>${rows}</tbody>
+                    </table>
+                </div>
+                ${svgHtml}
+            `;
+        }
+
+        function drawJar(x, y, w, h, delay = -1) {
+            const lidH = Math.max(5, h * 0.17);
+            const neckH = Math.max(3, h * 0.08);
+            const bodyY = y + lidH + neckH;
+            const bodyH = h - lidH - neckH;
+            const anim = delay >= 0 ? `class="jar-anim" style="animation-delay:${delay}s"` : '';
+            return `<g ${anim}>
+                <rect x="${x + w * 0.15}" y="${y}" width="${w * 0.7}" height="${lidH}" rx="2.5" fill="#d94e84" stroke="#4c1d95" stroke-width="1.1"/>
+                <rect x="${x + w * 0.22}" y="${y + lidH}" width="${w * 0.56}" height="${neckH}" fill="#fff7e6" stroke="#7c2d12" stroke-width="0.9"/>
+                <rect x="${x + 1}" y="${bodyY}" width="${w - 2}" height="${bodyH}" rx="4" fill="#ffd166" stroke="#b45309" stroke-width="1.2"/>
+                <rect x="${x + w * 0.2}" y="${bodyY + bodyH * 0.24}" width="${w * 0.6}" height="${bodyH * 0.44}" rx="2" fill="#fdfbf7" opacity="0.94"/>
+                <circle cx="${x + w * 0.5}" cy="${bodyY + bodyH * 0.46}" r="${Math.min(3.3, w * 0.16)}" fill="#ff7b25"/>
+            </g>`;
+        }
+
+        function buildQ2Visual(stepId) {
+            const inX = 50, inW = 360, s1Y = 26, s2Y = 104, sH = 66, jH = 54;
+            const solved2b = (stepId === '2b' && state.solved[4]);
+            const solved2c = (stepId === '2c' && state.solved[5]);
+
+            if (stepId === '2c') {
+                let topJars = '', botJars = '', emptyLabels = '';
+                if (solved2c) {
+                    for (let i = 0; i < 24; i++) {
+                        topJars += drawJar(inX + i * 15, s1Y + sH - jH, 15, jH, i * 0.018);
+                        botJars += drawJar(inX + i * 15, s2Y + sH - jH, 15, jH, 0.22 + i * 0.018);
+                    }
+                } else {
+                    emptyLabels = `
+                        <text x="${inX + inW / 2}" y="${s1Y + 38}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#6d6488">1. Raf (Boş)</text>
+                        <text x="${inX + inW / 2}" y="${s2Y + 38}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#6d6488">2. Raf (Boş)</text>
+                    `;
+                }
+
+                return `
+                    <div class="panel-head">
+                        <span class="chip-primary">🍯 İki Boş Eş Raf &amp; Örnek Kavanoz</span>
+                        <span class="chip-secondary">${solved2c ? '✅ 24 + 24 = 48 Kavanoz' : 'Raflar Boş'}</span>
+                    </div>
+                    <svg class="model-svg" viewBox="0 0 436 226">
+                        <rect x="36" y="14" width="388" height="170" rx="8" fill="#7c4a2d" stroke="#182038" stroke-width="2.6"/>
+                        <rect x="${inX}" y="${s1Y}" width="${inW}" height="${sH}" fill="#fdfbf7" stroke="#4c1d95" stroke-width="1.8"/>
+                        <rect x="${inX}" y="${s2Y}" width="${inW}" height="${sH}" fill="#fdfbf7" stroke="#4c1d95" stroke-width="1.8"/>
+                        <text x="17" y="${s1Y + 37}" text-anchor="middle" font-size="11.5" font-weight="900" fill="#182038">1.</text>
+                        <text x="17" y="${s1Y + 50}" text-anchor="middle" font-size="10" font-weight="800" fill="#59357a">Raf</text>
+                        <text x="17" y="${s2Y + 37}" text-anchor="middle" font-size="11.5" font-weight="900" fill="#182038">2.</text>
+                        <text x="17" y="${s2Y + 50}" text-anchor="middle" font-size="10" font-weight="800" fill="#59357a">Raf</text>
+                        ${emptyLabels}
+                        ${topJars}
+                        ${botJars}
+                        <!-- 2,05 dm Örnek Kavanoz -->
+                        <rect x="132" y="191" width="194" height="31" rx="9" fill="#f4effa" stroke="#7c3aed" stroke-width="1.6"/>
+                        ${drawJar(144, 194, 18, 25, -1)}
+                        <text x="242" y="211" text-anchor="middle" font-size="12" font-weight="900" fill="#182038">Kavanoz Genişliği: 2,05 dm</text>
+                    </svg>
+                `;
+            }
+
+            let topJars = '', botJars = '', dimTop = '', dimBot = '';
+            const topCount = solved2b ? 12 : 3;
+            for (let i = 0; i < topCount; i++) {
+                topJars += drawJar(inX + i * 30, s1Y + sH - jH, 30, jH, solved2b && i >= 3 ? (i - 3) * 0.05 : -1);
+            }
+            for (let i = 0; i < 6; i++) {
+                botJars += drawJar(inX + i * 30, s2Y + sH - jH, 30, jH, -1);
+            }
+
+            if (!solved2b) {
+                dimTop = `
+                    <line x1="${inX + 94}" y1="${s1Y + 34}" x2="${inX + inW - 4}" y2="${s1Y + 34}" stroke="#182038" stroke-width="2"/>
+                    <polygon points="${inX + 91},${s1Y + 34} ${inX + 100},${s1Y + 29} ${inX + 100},${s1Y + 39}" fill="#182038"/>
+                    <polygon points="${inX + inW - 1},${s1Y + 34} ${inX + inW - 10},${s1Y + 29} ${inX + inW - 10},${s1Y + 39}" fill="#182038"/>
+                    <rect x="${inX + 190}" y="${s1Y + 11}" width="72" height="20" rx="6" fill="#fff7e6" stroke="#d94e84" stroke-width="1.6"/>
+                    <text x="${inX + 226}" y="${s1Y + 25}" text-anchor="middle" font-size="12" font-weight="900" fill="#182038">36,9 dm</text>
+                `;
+            }
+            dimBot = `
+                <line x1="${inX + 184}" y1="${s2Y + 34}" x2="${inX + inW - 4}" y2="${s2Y + 34}" stroke="#182038" stroke-width="2"/>
+                <polygon points="${inX + 181},${s2Y + 34} ${inX + 190},${s2Y + 29} ${inX + 190},${s2Y + 39}" fill="#182038"/>
+                <polygon points="${inX + inW - 1},${s2Y + 34} ${inX + inW - 10},${s2Y + 29} ${inX + inW - 10},${s2Y + 39}" fill="#182038"/>
+                <rect x="${inX + 236}" y="${s2Y + 11}" width="72" height="20" rx="6" fill="#fff7e6" stroke="#d94e84" stroke-width="1.6"/>
+                <text x="${inX + 272}" y="${s2Y + 25}" text-anchor="middle" font-size="12" font-weight="900" fill="#182038">24,6 dm</text>
+            `;
+
+            // Sıfır ipucu sızıntılı hizalama çizgileri (3. ve 6. kavanoz bitimi, SAYISAL DEĞER YOK!)
+            const guides = (state.q2Guides && !solved2b) ? `
+                <rect x="${inX + 90}" y="${s1Y}" width="90" height="${s2Y + sH - s1Y}" fill="rgba(217, 78, 132, 0.13)"/>
+                <line x1="${inX + 90}" y1="${s1Y - 8}" x2="${inX + 90}" y2="${s2Y + sH + 8}" stroke="#ff7b25" stroke-width="2.4" stroke-dasharray="5,4"/>
+                <line x1="${inX + 180}" y1="${s1Y - 8}" x2="${inX + 180}" y2="${s2Y + sH + 8}" stroke="#ff7b25" stroke-width="2.4" stroke-dasharray="5,4"/>
+            ` : '';
+
+            return `
+                <div class="panel-head">
+                    <span class="chip-primary">🍯 İki Eş Raf ve Özdeş Kavanozlar</span>
+                    <span class="chip-secondary">${solved2b ? '✅ 1. Raf: 12 Kavanoz Dolu' : '1. Raf: 3 • 2. Raf: 6 Kavanoz'}</span>
+                </div>
+                <svg class="model-svg" viewBox="0 0 436 196">
+                    <rect x="36" y="14" width="388" height="170" rx="8" fill="#7c4a2d" stroke="#182038" stroke-width="2.6"/>
+                    <rect x="${inX}" y="${s1Y}" width="${inW}" height="${sH}" fill="#fdfbf7" stroke="#4c1d95" stroke-width="1.8"/>
+                    <rect x="${inX}" y="${s2Y}" width="${inW}" height="${sH}" fill="#fdfbf7" stroke="#4c1d95" stroke-width="1.8"/>
+                    <text x="17" y="${s1Y + 37}" text-anchor="middle" font-size="11.5" font-weight="900" fill="#182038">1.</text>
+                    <text x="17" y="${s1Y + 50}" text-anchor="middle" font-size="10" font-weight="800" fill="#59357a">Raf</text>
+                    <text x="17" y="${s2Y + 37}" text-anchor="middle" font-size="11.5" font-weight="900" fill="#182038">2.</text>
+                    <text x="17" y="${s2Y + 50}" text-anchor="middle" font-size="10" font-weight="800" fill="#59357a">Raf</text>
+                    ${guides}
+                    ${topJars}
+                    ${botJars}
+                    ${dimTop}
+                    ${dimBot}
+                </svg>
+                ${!solved2b ? `
+                    <div class="tool-row">
+                        <button class="tool-btn ${state.q2Guides ? 'active' : ''}" onclick="toggleQ2Guides()">📏 Hizalama Çizgisi</button>
+                    </div>
+                ` : ''}
+            `;
+        }
+
+        function buildQ3Visual() {
+            const solved = state.solved[6];
+            const sawLines = (x, y, w, h, cuts) => {
+                if (!solved) return '';
+                let out = '';
+                const pieces = cuts + 1;
+                for (let i = 1; i < pieces; i++) {
+                    const cx = x + (w * i) / pieces;
+                    out += `<line class="cut-anim" style="animation-delay:${i * 0.025}s" x1="${cx.toFixed(1)}" y1="${y - 4}" x2="${cx.toFixed(1)}" y2="${y + h + 4}" stroke="#ff7b25" stroke-width="2" stroke-dasharray="3,2"/>`;
+                }
+                return out;
+            };
+
+            const cuts = state.q3SliderCuts;
+            const pieces = cuts + 1;
+            const gap = 5, barW = 304;
+            const segW = (barW - gap * cuts) / pieces;
+            let barHtml = '';
+            for (let i = 0; i < pieces; i++) {
+                const sx = 18 + i * (segW + gap);
+                barHtml += `<rect x="${sx.toFixed(1)}" y="8" width="${segW.toFixed(1)}" height="22" rx="4" fill="#f59e0b" stroke="#7c2d12" stroke-width="1.6"/>`;
+                if (i < cuts) {
+                    const lx = sx + segW + gap / 2;
+                    barHtml += `<line x1="${lx.toFixed(1)}" y1="2" x2="${lx.toFixed(1)}" y2="36" stroke="#d94e84" stroke-width="2.2" stroke-dasharray="3,2"/>`;
+                }
+            }
+
+            return `
+                <div class="panel-head">
+                    <span class="chip-primary">🪵 Şahin Usta'nın Üç Tahtası</span>
+                    <span class="chip-secondary">⏱️ 1 Kesme İşlemi = 4 sn</span>
+                </div>
+                <svg class="model-svg" viewBox="0 0 440 166">
+                    <!-- Tahta 1: 6 m -->
+                    <text x="92" y="17" text-anchor="middle" font-size="11.5" font-weight="800" fill="#182038">Toplam Kesim Süresi: 12 sn</text>
+                    <rect x="24" y="24" width="136" height="19" rx="3" fill="#e2a364" stroke="#7c4a2d" stroke-width="1.8"/>
+                    <line x1="28" y1="31" x2="154" y2="31" stroke="#b97536" stroke-width="1" opacity="0.6"/>
+                    ${sawLines(24, 24, 136, 19, 3)}
+                    <line x1="24" y1="50" x2="160" y2="50" stroke="#182038" stroke-width="1.6"/>
+                    <line x1="24" y1="46" x2="24" y2="54" stroke="#182038" stroke-width="1.6"/>
+                    <line x1="160" y1="46" x2="160" y2="54" stroke="#182038" stroke-width="1.6"/>
+                    <text x="92" y="66" text-anchor="middle" font-size="12.5" font-weight="900" fill="#182038">6 m${solved ? ' • 4 parça (1,5 m)' : ''}</text>
+
+                    <!-- Tahta 2: 10 m -->
+                    <text x="314" y="17" text-anchor="middle" font-size="11.5" font-weight="800" fill="#182038">Toplam Kesim Süresi: 8 sn</text>
+                    <rect x="214" y="24" width="200" height="19" rx="3" fill="#e2a364" stroke="#7c4a2d" stroke-width="1.8"/>
+                    <line x1="218" y1="31" x2="408" y2="31" stroke="#b97536" stroke-width="1" opacity="0.6"/>
+                    ${sawLines(214, 24, 200, 19, 2)}
+                    <line x1="214" y1="50" x2="414" y2="50" stroke="#182038" stroke-width="1.6"/>
+                    <line x1="214" y1="46" x2="214" y2="54" stroke="#182038" stroke-width="1.6"/>
+                    <line x1="414" y1="46" x2="414" y2="54" stroke="#182038" stroke-width="1.6"/>
+                    <text x="314" y="66" text-anchor="middle" font-size="12.5" font-weight="900" fill="#182038">10 m${solved ? ' • 3 parça (3,3̄ m)' : ''}</text>
+
+                    <!-- Tahta 3: 15 m -->
+                    <text x="220" y="102" text-anchor="middle" font-size="11.5" font-weight="800" fill="#182038">Toplam Kesim Süresi: 76 sn</text>
+                    <rect x="64" y="109" width="312" height="19" rx="3" fill="#e2a364" stroke="#7c4a2d" stroke-width="1.8"/>
+                    <line x1="68" y1="116" x2="370" y2="116" stroke="#b97536" stroke-width="1" opacity="0.6"/>
+                    ${sawLines(64, 109, 312, 19, 19)}
+                    <line x1="64" y1="135" x2="376" y2="135" stroke="#182038" stroke-width="1.6"/>
+                    <line x1="64" y1="131" x2="64" y2="139" stroke="#182038" stroke-width="1.6"/>
+                    <line x1="376" y1="131" x2="376" y2="139" stroke="#182038" stroke-width="1.6"/>
+                    <text x="220" y="152" text-anchor="middle" font-size="12.5" font-weight="900" fill="#182038">15 m${solved ? ' • 20 parça (0,75 m)' : ''}</text>
+                </svg>
+
+                <div class="sandbox-card">
+                    <div class="sandbox-head">
+                        <span>🪚 Kesim–Parça Deneme Çubuğu</span>
+                        <span>Kesim: <b>${cuts}</b> → Parça: <b>${pieces}</b></span>
+                    </div>
+                    <svg viewBox="0 0 340 38" style="width:100%;max-width:340px;height:auto;">${barHtml}</svg>
+                    <div class="slider-wrap">
+                        <span>1</span>
+                        <input class="cut-slider" type="range" min="1" max="6" value="${cuts}" oninput="setDemoCuts(this.value)" aria-label="Deneme kesim sayısı">
+                        <span>6 kesim</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function buildQ4Visual(stepId) {
+            const ex = state.q4Exploded;
+            const showPerim = (stepId === '4a' && state.q4Perimeter && !ex);
+
+            const t1 = ex ? 'translate(-8,-8)' : 'translate(0,0)';
+            const t2 = ex ? 'translate(-8,0)' : 'translate(0,0)';
+            const t3 = ex ? 'translate(-8,8)' : 'translate(0,0)';
+            const t4 = ex ? 'translate(9,0)' : 'translate(0,0)';
+
+            const perimGlow = showPerim
+                ? `<rect x="236" y="34" width="144" height="108" fill="none" stroke="#ff7b25" stroke-width="5" stroke-dasharray="10,4" class="perim-glow"/>`
+                : '';
+
+            return `
+                <div class="panel-head">
+                    <span class="chip-primary">🟦 4 Eş Dikdörtgen Karton</span>
+                    <span class="chip-secondary">Kenarları Çakıştırılmış Şekil</span>
+                </div>
+                <svg class="model-svg" viewBox="0 0 422 176">
+                    <!-- Sol: Tek Referans Karton ve 3/5 cm Dikey Kesir -->
+                    <line x1="68" y1="70" x2="68" y2="106" stroke="#182038" stroke-width="1.8"/>
+                    <line x1="63" y1="70" x2="73" y2="70" stroke="#182038" stroke-width="1.8"/>
+                    <line x1="63" y1="106" x2="73" y2="106" stroke="#182038" stroke-width="1.8"/>
+                    <text x="32" y="84" text-anchor="middle" font-size="13" font-weight="900" fill="#182038">3</text>
+                    <line x1="23" y1="88" x2="41" y2="88" stroke="#182038" stroke-width="1.8"/>
+                    <text x="32" y="102" text-anchor="middle" font-size="13" font-weight="900" fill="#182038">5</text>
+                    <text x="53" y="92" text-anchor="middle" font-size="12" font-weight="800" fill="#182038">cm</text>
+                    <rect x="78" y="70" width="108" height="36" fill="#60b7e8" stroke="#182038" stroke-width="2"/>
+
+                    <!-- Sağ: 3 Yatay + 1 Dikey Eş Karton (Tam 3:1 Oran) -->
+                    <g class="svg-move" transform="${t1}"><rect x="236" y="34" width="108" height="36" fill="#60b7e8" stroke="#182038" stroke-width="2"/></g>
+                    <g class="svg-move" transform="${t2}"><rect x="236" y="70" width="108" height="36" fill="#60b7e8" stroke="#182038" stroke-width="2"/></g>
+                    <g class="svg-move" transform="${t3}"><rect x="236" y="106" width="108" height="36" fill="#60b7e8" stroke="#182038" stroke-width="2"/></g>
+                    <g class="svg-move" transform="${t4}"><rect x="344" y="34" width="36" height="108" fill="#7dc6ef" stroke="#182038" stroke-width="2"/></g>
+                    ${perimGlow}
+                </svg>
+                <div class="tool-row">
+                    <button class="tool-btn ${ex ? 'active' : ''}" onclick="toggleQ4Explode()">
+                        🧩 ${ex ? 'Parçaları Birleştir' : 'Parçaları Arala / Birleştir'}
+                    </button>
+                    ${stepId === '4a' ? `
+                        <button class="tool-btn ${state.q4Perimeter ? 'active' : ''}" onclick="toggleQ4Perimeter()">
+                            📐 ${state.q4Perimeter ? 'Çevre Vurgusunu Kapat' : 'Dış Çevreyi Vurgula'}
+                        </button>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        function buildQ5Visual() {
+            const solved = state.solved[9];
+            const selcukCells = Array.from({ length: 5 }, (_, i) => `<div class="pay-inst-cell" style="background:#2b225c;">${solved ? '810' : (i + 1)}</div>`).join('');
+            const selinCells = Array.from({ length: 9 }, (_, i) => `<div class="pay-inst-cell" style="background:#7c3aed;">${solved ? '700' : (i + 1)}</div>`).join('');
+
+            return `
+                <div class="panel-head">
+                    <span class="chip-primary">🎵 Müzik Aletleri Mağazası</span>
+                    <span class="chip-secondary">🏷️ Etiket Üzerinden %20 İndirim</span>
+                </div>
+                <svg class="model-svg" viewBox="0 0 432 178">
+                    <rect x="6" y="6" width="420" height="166" rx="14" fill="#fdf1e6" stroke="#d94e84" stroke-opacity="0.48" stroke-width="2"/>
+                    <rect x="76" y="13" width="280" height="24" rx="12" fill="#d94e84" stroke="#7c3aed" stroke-width="1.8"/>
+                    <text x="216" y="29" text-anchor="middle" font-size="12" font-weight="900" fill="#fff8ee">🏷️ TÜM ÜRÜNLERDE %20 İNDİRİM 🏷️</text>
+
+                    <!-- SOL: Keman (4500 TL) -->
+                    <g transform="translate(86, 44)">
+                        <line x1="-24" y1="96" x2="27" y2="26" stroke="#6c3d1e" stroke-width="2.2"/>
+                        <line x1="-21" y1="97" x2="28" y2="28" stroke="#fff8ee" stroke-width="1"/>
+                        <rect x="-3" y="4" width="6" height="44" rx="2" fill="#2b1810"/>
+                        <circle cx="0" cy="4" r="4.5" fill="#6c3d1e"/>
+                        <line x1="-7" y1="10" x2="7" y2="10" stroke="#2b1810" stroke-width="2"/>
+                        <line x1="-7" y1="16" x2="7" y2="16" stroke="#2b1810" stroke-width="2"/>
+                        <path d="M0,42 C-17,42 -21,60 -12,68 C-23,78 -20,104 0,106 C20,104 23,78 12,68 C21,60 17,42 0,42 Z" fill="#c25921" stroke="#6c3d1e" stroke-width="2"/>
+                        <path d="M-8,66 Q-10,74 -7,80" fill="none" stroke="#2b1810" stroke-width="1.6"/>
+                        <path d="M8,66 Q10,74 7,80" fill="none" stroke="#2b1810" stroke-width="1.6"/>
+                        <rect x="-6" y="76" width="12" height="3" fill="#fdebd8"/>
+                        <polygon points="-4,86 4,86 2,102 -2,102" fill="#182038"/>
+                        <line x1="-1.5" y1="12" x2="-1.5" y2="96" stroke="#fff7e6" stroke-width="0.8"/>
+                        <line x1="1.5" y1="12" x2="1.5" y2="96" stroke="#fff7e6" stroke-width="0.8"/>
+                        <text x="0" y="119" text-anchor="middle" font-size="11.5" font-weight="900" fill="#182038">Keman</text>
+                    </g>
+                    <polygon points="118,125 128,115 142,120 155,112 167,120 182,116 187,128 196,136 185,143 184,155 168,151 155,158 142,151 126,154 125,142 113,135" fill="#ffd166" stroke="#b45309" stroke-width="1.8"/>
+                    <text x="155" y="139" text-anchor="middle" font-size="13" font-weight="900" fill="#182038">4500 TL</text>
+
+                    <!-- SAĞ: Klasik Gitar (6750 TL) -->
+                    <g transform="translate(274, 40)">
+                        <rect x="-5" y="4" width="10" height="48" fill="#5c2d10"/>
+                        <rect x="-8" y="0" width="16" height="14" rx="3" fill="#2b1810"/>
+                        <circle cx="-9" cy="4" r="2" fill="#fff7e6"/><circle cx="-9" cy="10" r="2" fill="#fff7e6"/>
+                        <circle cx="9" cy="4" r="2" fill="#fff7e6"/><circle cx="9" cy="10" r="2" fill="#fff7e6"/>
+                        <path d="M0,44 C-22,44 -26,64 -15,74 C-28,86 -26,112 0,114 C26,112 28,86 15,74 C26,64 22,44 0,44 Z" fill="#92400e" stroke="#3f1d0b" stroke-width="2.2"/>
+                        <circle cx="0" cy="72" r="10" fill="#182038" stroke="#f7b267" stroke-width="1.8"/>
+                        <rect x="-11" y="92" width="22" height="6" rx="2" fill="#2b1810"/>
+                        <line x1="-2.5" y1="14" x2="-2.5" y2="95" stroke="#fff7e6" stroke-width="0.8"/>
+                        <line x1="0" y1="14" x2="0" y2="95" stroke="#fff7e6" stroke-width="0.8"/>
+                        <line x1="2.5" y1="14" x2="2.5" y2="95" stroke="#fff7e6" stroke-width="0.8"/>
+                        <text x="0" y="125" text-anchor="middle" font-size="11.5" font-weight="900" fill="#182038">Gitar</text>
+                    </g>
+                    <polygon points="312,125 322,115 336,120 349,112 361,120 376,116 381,128 390,136 379,143 378,155 362,151 349,158 336,151 320,154 319,142 307,135" fill="#ffd166" stroke="#b45309" stroke-width="1.8"/>
+                    <text x="349" y="139" text-anchor="middle" font-size="13" font-weight="900" fill="#182038">6750 TL</text>
+                </svg>
+
+                <!-- Sıfır İpucu Sızıntılı Ödeme Planı Şeritleri -->
+                <div class="pay-strips">
+                    <div class="pay-card">
+                        <div class="pay-head">
+                            <span>🎸 Selçuk (Gitar)</span>
+                            <span style="color:#2b225c;">%20 İndirim • %25 Peşin • 5 Eşit Taksit</span>
+                        </div>
+                        <div class="pay-bar">
+                            <div class="pay-cash" style="width:25%;">${solved ? '1350 TL' : '%25 Peşin'}</div>
+                            <div class="pay-inst-grid" style="grid-template-columns:repeat(5,1fr);">${selcukCells}</div>
+                        </div>
+                        ${solved ? `<div class="pay-unlock">5400 TL → 4050 TL (kalan) → <b>810 TL/ay</b></div>` : ''}
+                    </div>
+                    <div class="pay-card">
+                        <div class="pay-head">
+                            <span>🎸 + 🎻 Selin (Gitar + Keman)</span>
+                            <span style="color:#7c3aed;">%20 İndirim • %30 Peşin • 9 Eşit Taksit</span>
+                        </div>
+                        <div class="pay-bar">
+                            <div class="pay-cash" style="width:30%;">${solved ? '2700 TL' : '%30 Peşin'}</div>
+                            <div class="pay-inst-grid" style="grid-template-columns:repeat(9,1fr);">${selinCells}</div>
+                        </div>
+                        ${solved ? `<div class="pay-unlock">9000 TL → 6300 TL (kalan) → <b>700 TL/ay</b> • Fark: <b>110 TL</b></div>` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        /* =========================================================
+           6. ARAYÜZ GÜNCELLEME VE RENDER MOTORU
+           ========================================================= */
+        function renderHeaderAndNav() {
+            const st = STEPS[state.idx];
+            const solvedCount = state.solved.filter(Boolean).length;
+
+            document.getElementById('hud-page').textContent = `${st.page} • Soru ${st.label}`;
+            document.getElementById('hud-progress').textContent = `${solvedCount}/${STEPS.length}`;
+            document.getElementById('hud-score').textContent = state.score;
+            document.getElementById('progress-fill').style.width = `${(solvedCount / STEPS.length) * 100}%`;
+
+            let navHtml = '';
+            let prevPage = '';
+            STEPS.forEach((s, i) => {
+                if (s.page !== prevPage) {
+                    navHtml += `<span class="page-sep">${s.page}</span>`;
+                    prevPage = s.page;
+                }
+                const cls = `${i === state.idx ? 'active' : ''} ${state.solved[i] ? 'solved' : ''}`;
+                navHtml += `<button class="step-pill ${cls}" onclick="goStep(${i})">${s.label}${state.solved[i] ? '<span class="pill-check">✓</span>' : ''}</button>`;
+            });
+            document.getElementById('step-nav-bar').innerHTML = navHtml;
+        }
+
+        function renderStage() {
+            renderHeaderAndNav();
+            const st = STEPS[state.idx];
+            const isSolved = state.solved[state.idx];
+
+            let visualHtml = '';
+            if (st.qNum === 1) visualHtml = buildQ1Visual(st.id);
+            else if (st.qNum === 2) visualHtml = buildQ2Visual(st.id);
+            else if (st.qNum === 3) visualHtml = buildQ3Visual();
+            else if (st.qNum === 4) visualHtml = buildQ4Visual(st.id);
+            else visualHtml = buildQ5Visual();
+
+            let controlsHtml = '';
+            if (st.type === 'mcq') {
+                controlsHtml = `
+                    <div class="mcq-grid ${st.singleCol ? 'single-col' : ''}">
+                        ${st.choices.map(c => `
+                            <button class="mcq-btn ${isSolved && c.k === st.ans ? 'correct' : ''}"
+                                id="mcq-${c.k}"
+                                onclick="checkMCQ('${c.k}')"
+                                ${isSolved ? 'disabled' : ''}>
+                                <span class="mcq-letter">${c.k}</span>
+                                <span>${c.label}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+            } else {
+                controlsHtml = `
+                    <div class="input-row">
+                        <input class="ans-input ${isSolved ? 'ok' : ''}"
+                            id="num-input"
+                            type="text"
+                            inputmode="decimal"
+                            placeholder="Cevabın..."
+                            value="${isSolved ? st.displayAns : ''}"
+                            ${isSolved ? 'disabled' : ''}
+                            onkeydown="if(event.key==='Enter')checkInput()">
+                        <span class="unit-lbl">${st.unit}</span>
+                        <button class="btn-sunset" onclick="checkInput()" ${isSolved ? 'disabled' : ''}>
+                            ${isSolved ? '✅ Doğru' : 'Kontrol Et'}
+                        </button>
+                    </div>
+                `;
+            }
+
+            const fbHtml = (!isSolved && state.feedback)
+                ? `<div class="feedback-box show ${state.feedback.type}" id="fb-box">${state.feedback.text}</div>`
+                : `<div class="feedback-box" id="fb-box"></div>`;
+
+            const solHtml = isSolved ? `
+                <details class="solution-details" open>
+                    <summary>
+                        <span>💡 Çözüm Doğrulaması</span>
+                        <span class="sol-toggle-hint">Aç / Gizle</span>
+                    </summary>
+                    <div class="solution-body">${st.solution}</div>
+                </details>
+            ` : '';
+
+            const isFirst = state.idx === 0;
+            const isLast = state.idx === STEPS.length - 1;
+
+            document.getElementById('stage-body').innerHTML = `
+                <div class="context-banner">${st.context}</div>
+                <div class="workspace-grid">
+                    <div class="panel-card visual-panel">${visualHtml}</div>
+                    <div class="panel-card">
+                        <div class="q-box ${isSolved ? 'is-solved' : ''}">
+                            <div class="q-prompt">${st.qText}</div>
+                            ${controlsHtml}
+                        </div>
+                        ${fbHtml}
+                        ${solHtml}
+                        <div class="nav-footer">
+                            <button class="btn-secondary" onclick="prevStep()" ${isFirst ? 'disabled' : ''}>◀ Önceki</button>
+                            <button class="btn-sunset" onclick="nextStep()">${isLast ? '🏆 Özeti Gör' : 'Sonraki Adım ▶'}</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('stage-body').scrollTop = 0;
+            if (!isSolved && st.type === 'input') {
+                setTimeout(() => {
+                    const inp = document.getElementById('num-input');
+                    if (inp) inp.focus();
+                }, 40);
+            }
+        }
+
+        /* =========================================================
+           7. CEVAP DOĞRULAMA & MANİPÜLATİF ARAÇLAR
+           ========================================================= */
+        function handleStepSolved() {
+            const firstTime = !state.solved[state.idx];
+            state.solved[state.idx] = true;
+            state.feedback = null;
+            if (firstTime) state.score += 10;
+
+            const allDone = state.solved.every(Boolean);
+            if (allDone && firstTime) {
+                playSound('fanfare');
+                launchConfetti('big');
+                renderStage();
+                setTimeout(openSummaryModal, 850);
+            } else {
+                playSound('correct');
+                launchConfetti('small');
+                renderStage();
+            }
+        }
+
+        function checkMCQ(key) {
+            initAudio();
+            if (state.solved[state.idx]) return;
+            const st = STEPS[state.idx];
+            if (key === st.ans) {
+                handleStepSolved();
+            } else {
+                state.wrongAttempts++;
+                playSound('wrong');
+                state.feedback = { type: 'err', text: '✖ Bu seçenek doğru değil, işlemlerini tekrar gözden geçirip yeniden dene!' };
+                renderStage();
+                const btn = document.getElementById(`mcq-${key}`);
+                if (btn) {
+                    btn.classList.add('wrong');
+                    setTimeout(() => btn.classList.remove('wrong'), 420);
+                }
+            }
+        }
+
+        function checkInput() {
+            initAudio();
+            if (state.solved[state.idx]) return;
+            const st = STEPS[state.idx];
+            const inp = document.getElementById('num-input');
+            const raw = inp ? inp.value : '';
+
+            if (!raw.trim()) {
+                playSound('wrong');
+                state.feedback = { type: 'warn', text: '✏️ Lütfen kontrol etmeden önce cevabını yaz.' };
+                showLiveFeedback();
+                return;
+            }
+
+            if (matchesTarget(raw, st.ans)) {
+                handleStepSolved();
+                return;
+            }
+
+            state.wrongAttempts++;
+            playSound('wrong');
+            if (inp) {
+                inp.classList.add('err');
+                setTimeout(() => inp.classList.remove('err'), 420);
+            }
+
+            const specialMsg = st.specialCheck ? st.specialCheck(raw) : null;
+            if (specialMsg) {
+                state.feedback = { type: 'warn', text: `⚠️ ${specialMsg}` };
+            } else {
+                state.feedback = { type: 'err', text: '✖ Cevabın henüz doğru değil, tekrar hesaplayıp dene!' };
+            }
+            showLiveFeedback();
+        }
+
+        function showLiveFeedback() {
+            const box = document.getElementById('fb-box');
+            if (!box || !state.feedback) return;
+            box.className = `feedback-box show ${state.feedback.type}`;
+            box.innerHTML = state.feedback.text;
+        }
+
+        function toggleQ2Guides() { initAudio(); playSound('click'); state.q2Guides = !state.q2Guides; renderStage(); }
+        function setDemoCuts(val) { initAudio(); state.q3SliderCuts = Math.max(1, Math.min(6, Number(val) || 1)); playSound('click'); renderStage(); }
+        function toggleQ4Explode() { initAudio(); playSound('click'); state.q4Exploded = !state.q4Exploded; if (state.q4Exploded) state.q4Perimeter = false; renderStage(); }
+        function toggleQ4Perimeter() { initAudio(); playSound('click'); state.q4Perimeter = !state.q4Perimeter; if (state.q4Perimeter) state.q4Exploded = false; renderStage(); }
+
+        function goStep(i) {
+            initAudio(); playSound('click');
+            state.idx = Math.max(0, Math.min(STEPS.length - 1, i));
+            state.feedback = null;
+            renderStage();
+        }
+        function prevStep() { if (state.idx > 0) goStep(state.idx - 1); }
+        function nextStep() {
+            if (state.idx < STEPS.length - 1) goStep(state.idx + 1);
+            else openSummaryModal();
+        }
+
+        /* =========================================================
+           8. KUTLAMA MODALI & KOZMİK KONFETİ MOTORU
+           ========================================================= */
+        function openSummaryModal() {
+            const done = state.solved.filter(Boolean).length;
+            const pct = Math.round((done / STEPS.length) * 100);
+            const starCount = done === 10
+                ? (state.wrongAttempts <= 2 ? 5 : state.wrongAttempts <= 6 ? 4 : 3)
+                : Math.max(1, Math.round((done / STEPS.length) * 4));
+
+            document.getElementById('modal-stars').textContent = '★'.repeat(starCount) + '☆'.repeat(5 - starCount);
+            document.getElementById('modal-title').textContent = done === STEPS.length
+                ? 'Tebrikler! Tüm Adımlar Tamamlandı!'
+                : 'Atölye İlerleme Özeti';
+            document.getElementById('modal-sub').textContent = done === STEPS.length
+                ? 'Sayfa 159–161 Ölçme ve Değerlendirme sorularının 10 adımını da başarıyla çözdün!'
+                : `Şu ana kadar ${done}/10 adımı tamamladın. Dilersen geri dönüp kalan adımları bitirebilirsin!`;
+
+            document.getElementById('stat-done').textContent = `${done}/${STEPS.length}`;
+            document.getElementById('stat-score').textContent = `${state.score}`;
+            document.getElementById('stat-pct').textContent = `%${pct}`;
+            document.getElementById('modal-badges').innerHTML = STEPS.map((s, i) =>
+                `<span class="done-chip ${state.solved[i] ? 'ok' : 'no'}">${s.label} ${state.solved[i] ? '✓' : '•'}</span>`
+            ).join('');
+
+            if (done === STEPS.length) { playSound('fanfare'); launchConfetti('big'); }
+            else playSound('click');
+
+            document.getElementById('summary-modal').classList.add('open');
+        }
+
+        function closeSummaryModal() {
+            playSound('click');
+            document.getElementById('summary-modal').classList.remove('open');
+        }
+
+        function restartGame() {
+            playSound('click');
+            state.idx = 0;
+            state.score = 0;
+            state.solved = Array(STEPS.length).fill(false);
+            state.wrongAttempts = 0;
+            state.q1Notes = ['', '', '', '', ''];
+            state.q2Guides = false;
+            state.q3SliderCuts = 1;
+            state.q4Exploded = false;
+            state.q4Perimeter = false;
+            state.feedback = null;
+            document.getElementById('summary-modal').classList.remove('open');
+            renderStage();
+        }
+
+        const cCanvas = document.getElementById('confetti-canvas');
+        const cCtx = cCanvas.getContext('2d');
+        let particles = [];
+        let animId = null;
+
+        function launchConfetti(size) {
+            cCanvas.width = window.innerWidth;
+            cCanvas.height = window.innerHeight;
+            const palette = ['#ff7b25', '#ffd166', '#d94e84', '#7c52b5', '#5878b0', '#fff7e0'];
+            const count = size === 'big' ? 150 : 44;
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: cCanvas.width * (size === 'big' ? (0.14 + Math.random() * 0.72) : (0.35 + Math.random() * 0.3)),
+                    y: cCanvas.height * (size === 'big' ? 0.32 : 0.48),
+                    vx: (Math.random() - 0.5) * (size === 'big' ? 22 : 14),
+                    vy: -(Math.random() * (size === 'big' ? 15 : 10) + 4),
+                    w: Math.random() * 7.5 + 4,
+                    h: Math.random() * 4.5 + 3,
+                    rot: Math.random() * Math.PI * 2,
+                    vr: (Math.random() - 0.5) * 0.24,
+                    color: palette[Math.floor(Math.random() * palette.length)],
+                    life: 1
+                });
+            }
+            if (!animId) tickConfetti();
+        }
+
+        function tickConfetti() {
+            cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+            particles = particles.filter(p => p.life > 0);
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.42;
+                p.rot += p.vr;
+                p.life -= 0.015;
+                cCtx.save();
+                cCtx.globalAlpha = Math.max(0, p.life);
+                cCtx.translate(p.x, p.y);
+                cCtx.rotate(p.rot);
+                cCtx.fillStyle = p.color;
+                cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                cCtx.restore();
+            });
+            if (particles.length > 0) animId = requestAnimationFrame(tickConfetti);
+            else { cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height); animId = null; }
+        }
+
+        window.onload = function () {
+            renderStage();
+        };
+    </script>
+</body>
+</html>
